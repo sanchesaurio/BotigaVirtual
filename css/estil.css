@@ -1,0 +1,105 @@
+body {
+    margin: 0;
+    background-color: #004225;
+}
+
+.menu-usuari {
+    position: absolute;
+    top: 200px;
+    right: 40px;
+    text-align: right;
+    z-index: 10;
+}
+
+.menu-usuari ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-usuari li {
+    margin-bottom: 10px;
+}
+
+.menu-usuari a {
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.comptador {
+    display: inline-block;
+    min-width: 16px;
+    margin-left: 8px;
+    padding: 0 3px;
+    border: 1px solid white;
+    font-size: 11px;
+    text-align: center;
+}
+
+.cercador {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    z-index: 10;
+}
+
+.cercador input {
+    color: white;
+    width: 200px;
+    padding: 5px 0;
+    border: none;
+    border-bottom: 1px solid white;
+    background: transparent;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    text-align: right;
+}
+
+.cercador input::placeholder {
+    color: white;
+    text-transform: uppercase;
+}
+
+.cercador input:focus {
+    outline: none;
+    border-bottom-width: 2px;
+}
+
+.amagat {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+.portada {
+    position: relative;
+    height: 100vh;
+
+    /* - Si volem canviar el fons per una imatge, no ocupara tot i tindiriem que modificar el final/peu de la pagina -
+    position: relative;
+    height: 100vh;
+    background-image: url("../img/portada.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-color: #333333;
+    */
+}
+
+.logo {
+    position: absolute;
+    left: 5px;
+    bottom: 5px;
+    margin: 0;
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-weight: 400;
+    font-size: 12vw;
+    line-height: 0.8;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: white;
+}
