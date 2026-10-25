@@ -1,0 +1,33 @@
+<input type="checkbox" id="menu-toggle" class="menu-toggle">
+<label for="menu-toggle" class="menu-boto">
+    <span class="amagat">Obrir el menú</span>
+    <span class="ratlla"></span>
+    <span class="ratlla"></span>
+</label>
+
+<nav class="menu-lateral">
+    <ul>
+        <li><a href="index.php">Inici</a></li>
+        <li><a href="index.php?accio=categories">Totes les categories</a></li>
+        <?php foreach ($categoriesMenu as $categoria): ?>
+            <li>
+                <a href="index.php?accio=productes&categoria_id=<?php echo $categoria['id']; ?>">
+                    <?php echo htmlspecialchars($categoria['nom']); ?>
+                </a>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+</nav>
+
+<form class="cercador" action="index.php" method="get">
+    <label for="cerca" class="amagat">Cercar pòsters</label>
+    <input type="search" id="cerca" name="q" placeholder="Cercar">
+</form>
+
+<nav class="menu-usuari">
+    <ul>
+        <li><a href="cistella.html">Cistella <span class="comptador">0</span></a></li>
+        <li><a href="index.php?accio=login">Iniciar sessió</a></li>
+        <li><a href="ajuda.html">Ajuda</a></li>
+    </ul>
+</nav>

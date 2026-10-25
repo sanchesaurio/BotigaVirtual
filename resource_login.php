@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Botiga online de pòsters">
+    <title>Login</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda&display=swap">
+    <link rel="stylesheet" href="css/estil.css">
+</head>
+<body>
+    <header>
+        <?php require __DIR__ . '/controller/menu.php'; ?>
+    </header>
+    <main class="pagina-form">
+        <?php require __DIR__ . '/controller/login.php'; ?>
+    </main>
+</body>
+</html>
