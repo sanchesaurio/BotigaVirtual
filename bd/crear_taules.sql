@@ -26,7 +26,7 @@ CREATE TABLE usuari
   nom         VARCHAR(100)  NOT NULL,
   email       VARCHAR(255)  NOT NULL UNIQUE,
   password    VARCHAR(255)  NOT NULL,
-  direccio    VARCHAR(30)   NOT NULL,
+  direccio    VARCHAR(255)   NOT NULL,
   poblacio    VARCHAR(30)   NOT NULL,
   codi_postal CHAR(5)       NOT NULL,
   imatge      VARCHAR(255)
