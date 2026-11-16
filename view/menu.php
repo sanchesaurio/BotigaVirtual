@@ -24,10 +24,28 @@
     <input type="search" id="cerca" name="q" placeholder="Cercar">
 </form>
 
+
 <nav class="menu-usuari">
     <ul>
         <li><a href="cistella.html">Cistella <span class="comptador">0</span></a></li>
-        <li><a href="index.php?accio=login">Iniciar sessió</a></li>
+
+        <li class="menu-compte">
+            <button type="button" id="boto-compte" class="boto-compte"
+                    aria-expanded="false" aria-controls="desplegable-compte">
+                El meu compte
+            </button>
+
+            <ul id="desplegable-compte" class="desplegable">
+                <?php if ($usuariConnectat): ?>
+                    <li><a href="index.php?accio=compte">El meu compte</a></li>
+                    <li><a href="index.php?accio=compres">Les meves compres</a></li>
+                    <li><a href="index.php?accio=logout">Tancar sessió</a></li>
+                <?php else: ?>
+                    <li><a href="index.php?accio=login">Iniciar sessió</a></li>
+                <?php endif; ?>
+            </ul>
+        </li>
+
         <li><a href="ajuda.html">Ajuda</a></li>
     </ul>
 </nav>

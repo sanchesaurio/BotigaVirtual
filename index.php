@@ -1,4 +1,5 @@
 <?php
+session_start();
 $accio = $_GET['accio'] ?? NULL;
 
 switch ($accio) {
@@ -8,6 +9,10 @@ switch ($accio) {
 
     case 'registre':
         require __DIR__ . '/resource_registre.php';
+        break;
+
+    case 'producte':
+        require __DIR__ . '/controller/producte.php';
         break;
 
     case 'productes':

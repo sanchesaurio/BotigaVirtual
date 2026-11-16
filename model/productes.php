@@ -14,3 +14,15 @@ function getProductesCategoria($categoriaId)
 
     return $productes ?: [];
 }
+
+function getProducte($id){
+
+    $conn = connectaBD();
+    
+    $sql = 'SELECT id, nom, descripcio, preu, imatge
+            FROM producte
+            WHERE id = $1 AND actiu = TRUE';
+    $result = pg_query_params($conn, $sql, [$id]);
+
+    return pg_fetch_assoc($result);
+}
