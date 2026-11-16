@@ -3,7 +3,7 @@ DROP TABLE IF EXISTS linia_comanda, comanda, producte, categoria, usuari CASCADE
 
 CREATE TABLE categoria
 (
-  id         INTEGER      PRIMARY KEY,
+  id         SERIAL      PRIMARY KEY,
   nom        VARCHAR(100)  NOT NULL,
   descripcio TEXT	  NOT NULL,
   imatge     VARCHAR(255)
@@ -11,7 +11,7 @@ CREATE TABLE categoria
 
 CREATE TABLE producte
 (
-  id           INTEGER       PRIMARY KEY,
+  id           SERIAL       PRIMARY KEY,
   nom          VARCHAR(100)  NOT NULL,
   descripcio   TEXT          NOT NULL,
   preu         NUMERIC(8,2)  NOT NULL,
@@ -22,11 +22,11 @@ CREATE TABLE producte
 
 CREATE TABLE usuari
 (
-  id          INTEGER       PRIMARY KEY,
+  id          SERIAL       PRIMARY KEY,
   nom         VARCHAR(100)  NOT NULL,
   email       VARCHAR(255)  NOT NULL UNIQUE,
   password    VARCHAR(255)  NOT NULL,
-  direccio    VARCHAR(30)   NOT NULL,
+  direccio    VARCHAR(255)   NOT NULL,
   poblacio    VARCHAR(30)   NOT NULL,
   codi_postal CHAR(5)       NOT NULL,
   imatge      VARCHAR(255)
@@ -34,7 +34,7 @@ CREATE TABLE usuari
 
 CREATE TABLE comanda
 (
-  id        INTEGER        PRIMARY KEY,
+  id        SERIAL        PRIMARY KEY,
   data      TIMESTAMP      NOT NULL DEFAULT CURRENT_TIMESTAMP,
   preu      NUMERIC(10,2)  NOT NULL,
   usuari_id INTEGER        NOT NULL REFERENCES usuari (id)
@@ -42,7 +42,7 @@ CREATE TABLE comanda
 
 CREATE TABLE linia_comanda
 (
-  id          INTEGER       PRIMARY KEY,
+  id          SERIAL       PRIMARY KEY,
   quantitat   INTEGER       NOT NULL DEFAULT 1,
   preu        NUMERIC(8,2)  NOT NULL,
   producte_id INTEGER       NOT NULL REFERENCES producte (id),
