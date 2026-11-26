@@ -20,8 +20,8 @@
             <label for="password">Contrasenya</label>
             <input type="password" id="password" name="password" required pattern="[A-Za-z0-9]+" title="Només lletres i números, sense espais ni símbols">
 
-            <label for="adreca">Adreça</label>
-            <input type="text" id="adreca" name="adreca" required maxlength="30">
+            <label for="direccio">Adreça</label>
+            <input type="text" id="adreca" name="direccio" required maxlength="30">
 
             <label for="poblacio">Població</label>
             <input type="text" id="poblacio" name="poblacio" required maxlength="30">

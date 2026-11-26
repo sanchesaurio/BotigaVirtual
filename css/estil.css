@@ -489,3 +489,33 @@ body {
 .desplegable a {
     color: #004225;
 }
+
+/*Foto perfil*/
+.foto-perfil {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.foto-perfil img,
+.sense-foto {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.sense-foto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #004225;
+    color: white;
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: 56px;
+    text-transform: uppercase;
+}
+
+ul.avis {
+    padding-left: 30px;
+}

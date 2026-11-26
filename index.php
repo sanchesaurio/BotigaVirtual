@@ -12,15 +12,23 @@ switch ($accio) {
         break;
 
     case 'producte':
-        require __DIR__ . '/controller/producte.php';
+        require __DIR__ . '/resource_producte.php';
         break;
 
     case 'productes':
-        require __DIR__ . '/controller/productes.php';
+        require __DIR__ . '/resource_productes.php';
         break;
 
     case 'login':
         require __DIR__ . '/resource_login.php';
+        break;
+
+    case 'logout':
+        require __DIR__ . '/resource_logut.php';
+        break;
+
+    case 'compte':
+        require __DIR__ . '/resource_compte.php';
         break;
 
     default:

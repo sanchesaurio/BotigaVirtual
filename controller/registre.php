@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
     $password = $_POST['password'] ?? '';
     $direccio  = $_POST['direccio'] ?? '';
     $poblacio  = $_POST['poblacio'] ?? '';
-    $codiPostal = $_POST['codipostal'] ?? '';
+    $codiPostal = $_POST['codi_postal'] ?? '';
 
     if (existeixUsuari($email)){
         $missatge = 'Ja existeix un compte amb aquest correu';
@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
         $passwordXifrada = password_hash($password, PASSWORD_DEFAULT);
         $registrat = registrarUsuari($nom, $email, $passwordXifrada, $direccio, $poblacio, $codiPostal);
         
-        if (registrat == true){
+        if ($registrat){
             $missatge = 'Compte creat correctament. Ja pots iniciar sessió.';
         }
         else {

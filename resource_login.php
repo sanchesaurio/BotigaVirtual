@@ -1,3 +1,8 @@
+<?php
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    require __DIR__ . '/controller/login_processar.php';
+}
+?>
 <!DOCTYPE html>
 <html lang="ca">
 <head>

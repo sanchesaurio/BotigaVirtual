@@ -32,7 +32,7 @@
         <li class="menu-compte">
             <button type="button" id="boto-compte" class="boto-compte"
                     aria-expanded="false" aria-controls="desplegable-compte">
-                El meu compte
+                <?php echo $usuariConnectat ? 'Hola, ' . htmlspecialchars($nomUsuari) : 'El meu compte'; ?>
             </button>
 
             <ul id="desplegable-compte" class="desplegable">
