@@ -27,7 +27,13 @@
 
 <nav class="menu-usuari">
     <ul>
-        <li><a href="cistella.html">Cistella <span class="comptador">0</span></a></li>
+        <li>
+            <a href="index.php?accio=cabas">
+                Cistella
+                <span class="comptador" id="cabas-quantitat"><?php echo $resumCabas['quantitat']; ?></span>
+                <span class="cabas-total" id="cabas-total"><?php echo number_format($resumCabas['total'], 2, ',', '.'); ?> €</span>
+            </a>
+        </li>
 
         <li class="menu-compte">
             <button type="button" id="boto-compte" class="boto-compte"

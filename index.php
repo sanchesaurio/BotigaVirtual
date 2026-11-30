@@ -24,11 +24,19 @@ switch ($accio) {
         break;
 
     case 'logout':
-        require __DIR__ . '/resource_logut.php';
+        require __DIR__ . '/resource_logout.php';
         break;
 
     case 'compte':
         require __DIR__ . '/resource_compte.php';
+        break;
+        
+    case 'cabas_processar':
+        require __DIR__ . '/resource_cabas_processar.php';
+        break;
+
+    case 'cabas':
+        require __DIR__ . '/resource_cabas.php';
         break;
 
     default:

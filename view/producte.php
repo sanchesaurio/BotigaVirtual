@@ -22,6 +22,7 @@
 
                 <button type="submit">Afegir a la cistella</button>
             </form>
+            <p class="missatge-cabas"></p>
         </div>
     </article>
 <?php endif; ?>

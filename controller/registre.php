@@ -13,17 +13,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
     $poblacio  = $_POST['poblacio'] ?? '';
     $codiPostal = $_POST['codi_postal'] ?? '';
 
-    if (existeixUsuari($email)){
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $missatge = 'El correu electrònic no és vàlid.';
+    } elseif (!preg_match('/^[\p{L}· ]+$/u', $nom)) {
+        $missatge = 'El nom només pot tenir lletres i espais.';
+    } elseif (!preg_match('/^[A-Za-z0-9]+$/', $password)) {
+        $missatge = 'La contrasenya només pot tenir lletres i números.';
+    } elseif ($direccio === '' || mb_strlen($direccio) > 30) {
+        $missatge = "L'adreça és obligatòria i pot tenir com a màxim 30 caràcters.";
+    } elseif ($poblacio === '' || mb_strlen($poblacio) > 30) {
+        $missatge = 'La població és obligatòria i pot tenir com a màxim 30 caràcters.';
+    } elseif (!preg_match('/^\d{5}$/', $codiPostal)) {
+        $missatge = 'El codi postal ha de tenir 5 dígits.';
+    } elseif (existeixUsuari($email)) {
         $missatge = 'Ja existeix un compte amb aquest correu';
-    }
-    else {
+    } else {
         $passwordXifrada = password_hash($password, PASSWORD_DEFAULT);
         $registrat = registrarUsuari($nom, $email, $passwordXifrada, $direccio, $poblacio, $codiPostal);
-        
-        if ($registrat){
+
+        if ($registrat) {
             $missatge = 'Compte creat correctament. Ja pots iniciar sessió.';
-        }
-        else {
+        } else {
             $missatge = 'No s\'ha pogut crear el compte. Torna-ho a provar.';
         }
     }

@@ -15,7 +15,8 @@ function getProductesCategoria($categoriaId)
     return $productes ?: [];
 }
 
-function getProducte($id){
+function getProducte($id)
+{
 
     $conn = connectaBD();
     

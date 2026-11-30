@@ -519,3 +519,70 @@ body {
 ul.avis {
     padding-left: 30px;
 }
+
+.cabas-total {
+    margin-left: 8px;
+    font-size: 12px;
+}
+
+.missatge-cabas {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/*Pagina cabas :c */
+.taula-cabas {
+    width: 100%;
+    max-width: 900px;
+    border-collapse: collapse;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.taula-cabas th,
+.taula-cabas td {
+    padding: 15px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    text-align: right;
+}
+
+.taula-cabas th:first-child,
+.taula-cabas td:first-child {
+    text-align: left;
+}
+
+.taula-cabas th {
+    font-weight: 400;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.taula-cabas tfoot td {
+    border-bottom: none;
+    font-size: 18px;
+}
+
+.cabas-producte {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cabas-producte img {
+    width: 50px;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    background-color: #00301b;
+}
+
+.boto-comprar {
+    margin-top: 30px;
+    padding: 14px 30px;
+    border: none;
+    background-color: white;
+    color: #004225;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    text-transform: uppercase;
+    cursor: pointer;
+}

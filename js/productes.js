@@ -55,7 +55,25 @@ async function carregarDetall(id) {
 
 }
 
-
-detall.addEventListener('submit', function (event) {
+detall.addEventListener('submit', async function (event) {
     event.preventDefault();
+
+    const form = event.target;
+    const missatge = detall.querySelector('.missatge-cabas');
+    const resposta = await fetch('index.php?accio=cabas_processar', {
+        method: 'POST',
+        body: new FormData(form) 
+    });
+    
+    if(resposta.ok)
+    {
+        const dades = await resposta.json();
+        missatge.textContent = dades.missatge;
+        document.getElementById('cabas-quantitat').textContent = dades.quantitat;
+        document.getElementById('cabas-total').textContent = dades.total;
+    }
+    else
+    {
+        missatge.textContent = 'No s\'ha pogut afegir el producte al cabàs.';
+    }
 });
