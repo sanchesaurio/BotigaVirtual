@@ -26,8 +26,8 @@
             <label for="poblacio">Població</label>
             <input type="text" id="poblacio" name="poblacio" required maxlength="30">
 
-            <label for="cp">Codi postal</label>
-            <input type="text" id="cp" name="cp" required pattern="\d{5}" inputmode="numeric" maxlength="5" title="5 dígits, per exemple 08201">
+            <label for="codi_postal">Codi postal</label>
+            <input type="text" id="codi_postal" name="codi_postal" required pattern="\d{5}" inputmode="numeric" maxlength="5" title="5 dígits, per exemple 08201">
 
             <button type="submit">Crear el compte</button>
         </form>

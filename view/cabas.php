@@ -33,5 +33,15 @@
         </tfoot>
     </table>
 
-    <button type="button" class="boto-comprar">Finalitzar la compra</button>
+    <div class="accions-cabas">
+    <form action="index.php?accio=cabas-buidar" method="post">
+        <button type="submit" class="boto-secundari">Buidar el cabàs</button>
+    </form>
+
+
+    <form action="index.php?accio=compra" method="post">
+        <button type="submit" class="boto-comprar">Finalitzar la compra</button>
+    </form>
+
+</div>
 <?php endif; ?>

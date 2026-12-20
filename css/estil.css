@@ -3,22 +3,38 @@ body {
     background-color: #004225;
 }
 
-.menu-usuari {
+header {
     position: absolute;
-    top: 200px;
-    right: 40px;
-    text-align: right;
+    top: 0;
+    left: 0;
+    right: 0;
     z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding: 25px 40px;
 }
 
-.menu-usuari ul {
+.logo-petit {
+    margin-right: auto;
+    color: white;
+    text-decoration: none;
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: 26px;
+}
+
+.menu-usuari > ul {
+    display: flex;
+    align-items: center;
+    gap: 25px;
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
-.menu-usuari li {
-    margin-bottom: 10px;
+.desplegable a {
+    color: #004225;
+    white-space: nowrap;
 }
 
 .menu-usuari a {
@@ -37,35 +53,6 @@ body {
     border: 1px solid white;
     font-size: 11px;
     text-align: center;
-}
-
-.cercador {
-    position: absolute;
-    top: 30px;
-    right: 40px;
-    z-index: 10;
-}
-
-.cercador input {
-    color: white;
-    width: 200px;
-    padding: 5px 0;
-    border: none;
-    border-bottom: 1px solid white;
-    background: transparent;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-    text-align: right;
-}
-
-.cercador input::placeholder {
-    color: white;
-    text-transform: uppercase;
-}
-
-.cercador input:focus {
-    outline: none;
-    border-bottom-width: 2px;
 }
 
 .amagat {
@@ -109,12 +96,14 @@ body {
     opacity: 0;
 }
 
+.ratlla:last-child {
+    margin-bottom: 0;
+}
+
 .menu-boto {
-    position: absolute;
-    top: 30px;
-    left: 40px;
+    position: relative;
     z-index: 30;
-    width: 60px;
+    width: 45px;
     cursor: pointer;
 }
 
@@ -153,6 +142,8 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 110px 20px 40px;
+    box-sizing: border-box;
 }
 
 .formulari {
@@ -223,14 +214,14 @@ body {
 
 /* Aixo sera per la pagina de varis productes*/
 .pagina-productes {
-    padding: 300px 40px 60px;
+    padding: 110px 40px 60px;
 }
 
 .pagina-productes h1 {
-    margin: 0 0 40px;
+    margin: 0 0 30px;
     font-family: "Bodoni Moda", Georgia, serif;
     font-weight: 400;
-    font-size: 48px;
+    font-size: 40px;
     color: white;
 }
 
@@ -239,8 +230,8 @@ body {
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 40px;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 30px;  
 }
 
 .producte a {
@@ -276,7 +267,7 @@ body {
 
 /* Per al apartat de un producte sol*/
 .pagina-detall {
-    padding: 300px 40px 60px;
+    padding: 110px 40px 60px;
     color: white;
     font-family: Arial, sans-serif;
 }
@@ -381,18 +372,26 @@ body {
 
 
 /*Per mostrar els productes desde una crida AJAX*/
-.seccio-productes {
-    margin-top: 80px;
-    padding-top: 40px;
-    border-top: 1px solid rgba(255, 255, 255, 0.3);
+.seccio-productes,
+.seccio-detall {
+    color: white;
+    font-family: Arial, sans-serif;
 }
 
-.seccio-productes h2 {
-    margin: 0 0 40px;
-    font-family: "Bodoni Moda", Georgia, serif;
-    font-weight: 400;
-    font-size: 40px;
+.boto-tornar {
+    margin-bottom: 30px;
+    padding: 0;
+    border: none;
+    background: none;
     color: white;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.boto-tornar:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .producte h3 {
@@ -408,21 +407,6 @@ body {
     font-family: Arial, sans-serif;
 }
 
-
-.seccio-detall {
-    margin-top: 80px;
-    padding-top: 40px;
-    border-top: 1px solid rgba(255, 255, 255, 0.3);
-    color: white;
-    font-family: Arial, sans-serif;
-}
-
-.seccio-detall .detall-info h2 {
-    margin: 0 0 10px;
-    font-family: "Bodoni Moda", Georgia, serif;
-    font-weight: 400;
-    font-size: 48px;
-}
 
 /*Per els avisos despres de un registre*/
 .avis {
@@ -585,4 +569,64 @@ ul.avis {
     font-size: 14px;
     text-transform: uppercase;
     cursor: pointer;
+}
+
+
+.accions-cabas {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.accions-cabas .boto-comprar {
+    margin-top: 0;
+}
+
+.boto-secundari {
+    padding: 13px 30px;
+    border: 1px solid white;
+    background: transparent;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+a.boto-comprar,
+a.boto-secundari {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.comanda {
+    margin-bottom: 60px;
+}
+
+.comanda h2 {
+    margin: 0 0 15px;
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-weight: 400;
+    font-size: 28px;
+    color: white;
+}
+
+.comanda-data {
+    margin-left: 15px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+@media (max-width: 1000px) {
+    header {
+        flex-wrap: wrap;
+        gap: 15px 25px;
+    }
+
+    .pagina-productes,
+    .pagina-detall {
+        padding-top: 160px;
+    }
 }

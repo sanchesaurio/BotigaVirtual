@@ -3,6 +3,25 @@ const titol = document.getElementById('productes-titol');
 const llista = document.getElementById('productes-llista');
 const enllacos = document.querySelectorAll('.enllac-categoria');
 const detall =  document.getElementById('detall');
+const vistaCategories = document.getElementById('vista-categories');
+const detallContingut = document.getElementById('detall-contingut');
+
+function mostrar(vista) {
+    vistaCategories.hidden = true;
+    seccio.hidden = true;
+    detall.hidden = true;
+
+    vista.hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.getElementById('tornar-categories').addEventListener('click', function () {
+    mostrar(vistaCategories);
+});
+
+document.getElementById('tornar-productes').addEventListener('click', function () {
+    mostrar(seccio);
+});
 
 enllacos.forEach(function (enllac) {
     enllac.addEventListener('click', function (event) {
@@ -16,7 +35,7 @@ async function carregarProductes(id, nom) {
 
     if (!resposta.ok) {
         llista.innerHTML = '<p class="missatge">No s\'han pogut carregar els pòsters. Torna-ho a provar.</p>';
-        seccio.hidden = false;
+        mostrar(seccio);
     }
     else
     {
@@ -24,8 +43,7 @@ async function carregarProductes(id, nom) {
 
         titol.textContent = nom;
         llista.innerHTML = html;
-        seccio.hidden = false;
-        seccio.scrollIntoView({ behavior: 'smooth' });
+        mostrar(seccio);
     }
 }
 
@@ -44,14 +62,13 @@ llista.addEventListener('click', function (event) {
 async function carregarDetall(id) {
     const resposta = await fetch('index.php?accio=producte&id=' + encodeURIComponent(id));
     if (!resposta.ok) {
-        detall.innerHTML = '<p class="missatge">No s\'ha pogut carregar el pòster. Torna-ho a provar.</p>';
-        detall.hidden = false;
+        detallContingut.innerHTML = '<p class="missatge">No s\'ha pogut carregar el pòster. Torna-ho a provar.</p>';
+        mostrar(detall);mostrar(detall);
     }
     const html = await resposta.text();
         
-    detall.innerHTML = html;
-    detall.hidden = false;
-    detall.scrollIntoView({ behavior: 'smooth' });
+    detallContingut.innerHTML = html;
+    mostrar(detall);
 
 }
 

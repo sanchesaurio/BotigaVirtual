@@ -46,3 +46,8 @@ function getLiniesCabas()
 
     return $linies;
 }
+
+function buidarCabas()
+{
+    unset($_SESSION['cabas']);
+}

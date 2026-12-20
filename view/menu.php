@@ -5,6 +5,8 @@
     <span class="ratlla"></span>
 </label>
 
+<a href="index.php" class="logo-petit">PosteRS</a>
+
 <nav class="menu-lateral">
     <ul>
         <li><a href="index.php">Inici</a></li>
@@ -19,21 +21,9 @@
     </ul>
 </nav>
 
-<form class="cercador" action="index.php" method="get">
-    <label for="cerca" class="amagat">Cercar pòsters</label>
-    <input type="search" id="cerca" name="q" placeholder="Cercar">
-</form>
-
-
 <nav class="menu-usuari">
     <ul>
-        <li>
-            <a href="index.php?accio=cabas">
-                Cistella
-                <span class="comptador" id="cabas-quantitat"><?php echo $resumCabas['quantitat']; ?></span>
-                <span class="cabas-total" id="cabas-total"><?php echo number_format($resumCabas['total'], 2, ',', '.'); ?> €</span>
-            </a>
-        </li>
+        <li><a href="index.php?accio=categories">Categories</a></li>
 
         <li class="menu-compte">
             <button type="button" id="boto-compte" class="boto-compte"
@@ -51,7 +41,14 @@
                 <?php endif; ?>
             </ul>
         </li>
+        
+        <li>
+            <a href="index.php?accio=cabas">
+                Cistella
+                <span class="comptador" id="cabas-quantitat"><?php echo $resumCabas['quantitat']; ?></span>
+                <span class="cabas-total" id="cabas-total"><?php echo number_format($resumCabas['total'], 2, ',', '.'); ?> €</span>
+            </a>
+        </li>
 
-        <li><a href="ajuda.html">Ajuda</a></li>
     </ul>
 </nav>
